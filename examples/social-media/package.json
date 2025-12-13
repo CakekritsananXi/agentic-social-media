@@ -8,10 +8,10 @@
     "analytics": "tsx analytics.ts"
   },
   "dependencies": {
-    "@agentic/social-media": "workspace:*",
-    "dotenv": "catalog:"
+    "@agentic/social-media": "file:../../stdlib/social-media/dist",
+    "dotenv": "^16.6.1"
   },
   "devDependencies": {
-    "tsx": "catalog:"
+    "tsx": "^4.0.0"
   }
 }

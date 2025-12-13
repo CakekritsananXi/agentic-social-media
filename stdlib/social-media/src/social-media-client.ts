@@ -1,6 +1,3 @@
-import 'dotenv/config'
-
-import { AIFunctionsProvider } from '@agentic/core'
 import { z } from 'zod'
 import type { Post, Platform, ContentCalendar, Analytics, SocialComment, AIGeneratedContent, SchedulingOptions } from './types.js'
 
@@ -29,14 +26,13 @@ export interface SocialMediaClientOptions {
   }
 }
 
-export class SocialMediaClient extends AIFunctionsProvider {
+export class SocialMediaClient {
   protected posts: Map<string, Post> = new Map()
   protected comments: Map<string, SocialComment[]> = new Map()
   protected analytics: Map<string, Analytics> = new Map()
+  protected functions: Map<string, any> = new Map()
 
   constructor(options?: SocialMediaClientOptions) {
-    super()
-    
     // Initialize with environment variables if no options provided
     const config = options || {
       twitter: {
@@ -62,101 +58,6 @@ export class SocialMediaClient extends AIFunctionsProvider {
         accessToken: process.env.TIKTOK_ACCESS_TOKEN!
       }
     }
-
-    this.addFunction({
-      name: 'schedule_post',
-      description: 'Schedule a social media post for later publishing',
-      parameters: z.object({
-        platform: z.enum(['twitter', 'linkedin', 'instagram', 'facebook', 'tiktok']),
-        content: z.string().describe('Content of the post'),
-        contentType: z.enum(['text', 'image', 'video', 'carousel', 'story']).default('text'),
-        scheduledFor: z.string().datetime().describe('ISO datetime when to publish'),
-        tags: z.array(z.string()).default([]),
-        hashtags: z.array(z.string()).default([]),
-        mentions: z.array(z.string()).default([]),
-        mediaUrls: z.array(z.string().url()).optional(),
-        schedulingOptions: z.object({
-          bestTimeToPost: z.boolean().default(true),
-          timezone: z.string().default('UTC')
-        }).optional()
-      }),
-      execute: async (params) => {
-        return this.schedulePost(params)
-      }
-    })
-
-    this.addFunction({
-      name: 'get_content_calendar',
-      description: 'Get scheduled posts for a date range',
-      parameters: z.object({
-        startDate: z.string().datetime(),
-        endDate: z.string().datetime(),
-        platforms: z.array(z.enum(['twitter', 'linkedin', 'instagram', 'facebook', 'tiktok'])).optional()
-      }),
-      execute: async (params) => {
-        return this.getContentCalendar(params)
-      }
-    })
-
-    this.addFunction({
-      name: 'generate_social_content',
-      description: 'Generate AI-powered social media content',
-      parameters: z.object({
-        topic: z.string().describe('Topic to generate content about'),
-        platform: z.enum(['twitter', 'linkedin', 'instagram', 'facebook', 'tiktok']).optional(),
-        tone: z.enum(['professional', 'casual', 'humorous', 'inspirational']).default('professional'),
-        length: z.enum(['short', 'medium', 'long']).default('medium'),
-        includeHashtags: z.boolean().default(true),
-        includeEmojis: z.boolean().default(true)
-      }),
-      execute: async (params) => {
-        return this.generateContent(params)
-      }
-    })
-
-    this.addFunction({
-      name: 'get_social_analytics',
-      description: 'Get analytics for social media posts',
-      parameters: z.object({
-        platform: z.enum(['twitter', 'linkedin', 'instagram', 'facebook', 'tiktok']),
-        dateRange: z.object({
-          start: z.string().datetime(),
-          end: z.string().datetime()
-        }),
-        metrics: z.array(z.enum(['impressions', 'reach', 'engagement', 'clicks', 'likes', 'shares'])).optional()
-      }),
-      execute: async (params) => {
-        return this.getAnalytics(params)
-      }
-    })
-
-    this.addFunction({
-      name: 'monitor_social_mentions',
-      description: 'Monitor mentions and comments across social platforms',
-      parameters: z.object({
-        platforms: z.array(z.enum(['twitter', 'linkedin', 'instagram', 'facebook', 'tiktok'])),
-        keywords: z.array(z.string()).describe('Keywords to monitor'),
-        sentimentAnalysis: z.boolean().default(true)
-      }),
-      execute: async (params) => {
-        return this.monitorMentions(params)
-      }
-    })
-
-    this.addFunction({
-      name: 'upload_media_content',
-      description: 'Upload media content for social posts',
-      parameters: z.object({
-        platform: z.enum(['twitter', 'linkedin', 'instagram', 'facebook', 'tiktok']),
-        mediaType: z.enum(['image', 'video']),
-        mediaUrl: z.string().url(),
-        altText: z.string().optional(),
-        metadata: z.record(z.unknown()).optional()
-      }),
-      execute: async (params) => {
-        return this.uploadMedia(params)
-      }
-    })
   }
 
   async schedulePost(params: {
@@ -372,5 +273,30 @@ export class SocialMediaClient extends AIFunctionsProvider {
       url: params.mediaUrl,
       mediaId
     }
+  }
+
+  // Public API methods
+  async schedule_post(params: any): Promise<Post> {
+    return this.schedulePost(params)
+  }
+
+  async get_content_calendar(params: any): Promise<ContentCalendar> {
+    return this.getContentCalendar(params)
+  }
+
+  async generate_social_content(params: any): Promise<AIGeneratedContent> {
+    return this.generateContent(params)
+  }
+
+  async get_social_analytics(params: any): Promise<Analytics> {
+    return this.getAnalytics(params)
+  }
+
+  async monitor_social_mentions(params: any): Promise<SocialComment[]> {
+    return this.monitorMentions(params)
+  }
+
+  async upload_media_content(params: any): Promise<{ url: string; mediaId: string }> {
+    return this.uploadMedia(params)
   }
 }
