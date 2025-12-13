@@ -1,68 +1,66 @@
 {
-  "name": "agentic",
-  "private": true,
-  "author": "Travis Fischer <travis@transitivebullsh.it>",
-  "license": "AGPL-3.0",
+  "name": "agentic-social-media",
+  "version": "1.0.0",
+  "description": "A comprehensive social media management tool for automated posting, scheduling, analytics, and AI-powered content generation",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "demo": "node examples/demo.js",
+    "demo:content": "node examples/content-calendar.js",
+    "demo:analytics": "node examples/analytics.js",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "social-media",
+    "automation",
+    "ai",
+    "content-generation",
+    "scheduling",
+    "analytics",
+    "twitter",
+    "linkedin",
+    "facebook",
+    "instagram",
+    "tiktok",
+    "agentic",
+    "typescript"
+  ],
+  "author": "CakekritsananXi",
+  "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/transitive-bullshit/agentic.git"
+    "url": "https://github.com/CakekritsananXi/agentic-social-media.git"
   },
-  "packageManager": "pnpm@10.17.0",
-  "engines": {
-    "node": ">=20"
+  "bugs": {
+    "url": "https://github.com/CakekritsananXi/agentic-social-media/issues"
   },
-  "type": "module",
-  "scripts": {
-    "build": "turbo build --filter=!web --concurrency=32",
-    "dev": "turbo dev --continue --filter=!./examples/**/*",
-    "docs": "turbo run docs",
-    "clean": "turbo clean",
-    "fix": "run-s fix:*",
-    "cli": "cd ./packages/cli && pnpm run cli",
-    "fix:format": "prettier --write \"**/*.{js,ts,tsx}\"",
-    "test": "turbo test --concurrency=32",
-    "test:format": "prettier --check \"**/*.{js,ts,tsx}\"",
-    "test:lint": "eslint --cache .",
-    "test:typecheck": "turbo test:typecheck --concurrency=32",
-    "test:unit": "turbo test:unit --concurrency=32",
-    "pretest": "run-s build",
-    "preinstall": "npx only-allow pnpm",
-    "prerelease": "run-s build",
-    "prepare": "simple-git-hooks",
-    "release": "bumpp -r && run-s build && pnpm publish -r",
-    "knip": "knip"
+  "homepage": "https://github.com/CakekritsananXi/agentic-social-media#readme",
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "uuid": "^10.0.0",
+    "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@dotenvx/dotenvx": "catalog:",
-    "@fisch0920/config": "catalog:",
-    "@types/node": "catalog:",
-    "bumpp": "catalog:",
-    "del-cli": "catalog:",
-    "dotenv": "catalog:",
-    "eslint": "catalog:",
-    "eslint-plugin-drizzle": "catalog:",
-    "knip": "catalog:",
-    "lint-staged": "catalog:",
-    "npm-run-all2": "catalog:",
-    "only-allow": "catalog:",
-    "prettier": "catalog:",
-    "simple-git-hooks": "catalog:",
-    "tsup": "catalog:",
-    "tsx": "catalog:",
-    "turbo": "catalog:",
-    "typescript": "catalog:",
-    "vite-tsconfig-paths": "catalog:",
-    "vitest": "catalog:",
-    "zod": "catalog:"
+    "@types/node": "^22.10.2",
+    "@types/uuid": "^10.0.0",
+    "jest": "^29.7.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
   },
-  "prettier": "@fisch0920/config/prettier",
-  "simple-git-hooks": {
-    "pre-commit": "pnpm lint-staged"
+  "engines": {
+    "node": ">=18.0.0"
   },
-  "lint-staged": {
-    "*.{ts,tsx}": [
-      "prettier --ignore-unknown --write",
-      "eslint --cache --fix"
-    ]
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

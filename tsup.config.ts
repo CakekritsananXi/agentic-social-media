@@ -1,16 +1,11 @@
 import { defineConfig } from 'tsup'
 
-export default defineConfig([
-  {
-    entry: ['src/index.ts'],
-    outDir: 'dist',
-    target: 'node18',
-    platform: 'node',
-    format: ['esm'],
-    splitting: false,
-    sourcemap: true,
-    minify: false,
-    shims: true,
-    dts: true
-  }
-])
+export default defineConfig({
+  entry: ['src/index.ts'],
+  format: ['esm'],
+  dts: true,
+  clean: true,
+  sourcemap: true,
+  target: 'node20',
+  external: ['zod']
+})
