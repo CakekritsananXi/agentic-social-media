@@ -1,0 +1,49 @@
+{
+  "name": "@agentic/social-media",
+  "version": "0.0.1",
+  "description": "Social media management tools for scheduling, posting, and analytics",
+  "author": "Travis Fischer <travis@transitivebullsh.it>",
+  "license": "AGPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/transitive-bullshit/agentic.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "clean": "del dist",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:unit": "vitest",
+    "test:typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "date-fns": "catalog:",
+    "uuid": "catalog:"
+  },
+  "peerDependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/uuid": "catalog:",
+    "tsup": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "prettier": "@fisch0920/config/prettier"
+}

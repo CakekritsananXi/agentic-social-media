@@ -1,0 +1,17 @@
+{
+  "name": "social-media-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "tsx demo.ts",
+    "content-calendar": "tsx content-calendar.ts",
+    "analytics": "tsx analytics.ts"
+  },
+  "dependencies": {
+    "@agentic/social-media": "workspace:*",
+    "dotenv": "catalog:"
+  },
+  "devDependencies": {
+    "tsx": "catalog:"
+  }
+}
