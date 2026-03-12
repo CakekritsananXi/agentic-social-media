@@ -29,7 +29,7 @@
     "@agentic/platform-core": "workspace:*",
     "@agentic/platform-types": "workspace:*",
     "@standard-schema/spec": "catalog:",
-    "file-type": "^21.0.0",
+    "file-type": "^21.3.1",
     "ky": "catalog:",
     "type-fest": "catalog:"
   },
